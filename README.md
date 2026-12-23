@@ -1,26 +1,20 @@
 # IOC Extractor
 
-Extract indicators of compromise from reports, logs, and unstructured text.
+Extract indicators of compromise from reports, logs, and email text — then export them safely for a SOC ticket.
 
-## Overview
+## What it extracts
+URLs, email addresses, IPv4 addresses, domains, and MD5 / SHA1 / SHA256 hashes. Defanged indicators such as `hxxps://evil[.]example[.]com` are recognised, duplicates are removed, and invalid IP addresses are ignored.
 
-IOC Extractor pulls indicators of compromise out of reports, logs, and other unstructured text so they can be reviewed, shared, and used in investigations without manual copying.
+## How to use
+```bash
+python3 ioc_extractor.py report.txt
+python3 ioc_extractor.py report.txt --defang
+python3 ioc_extractor.py report.txt --format json
+python3 ioc_extractor.py report.txt --format csv -o iocs.csv
+cat auth.log | python3 ioc_extractor.py
+```
 
-## What it does
+No dependencies beyond Python 3.
 
-- Extracts indicators of compromise from unstructured text
-- Works with reports and log data
-- Produces a clean list of indicators for investigation
-
-## Status
-
-Initial repository setup. Project source files and usage documentation will be added as the project is published.
-
----
-
-## 🛡️ More projects & skills
-
-Cybersecurity projects, labs & skills — building in public.
-
-- **GitHub:** [@SSatti38](https://github.com/SSatti38)
-- **Portfolio:** [ssatti38.github.io/Salahuddin-Satti-Portfolio-IT](https://ssatti38.github.io/Salahuddin-Satti-Portfolio-IT/)
+More projects & skills: https://github.com/SSatti38
+Portfolio: https://ssatti38.github.io/Salahuddin-Satti-Portfolio-IT/
